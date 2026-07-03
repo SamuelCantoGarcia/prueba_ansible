@@ -1,0 +1,12 @@
+- name: Ver espacio de disco
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Mostrar uso de disco
+      command: df -h
+      register: disk_output
+
+    - name: Imprimir resultado
+      debug:
+        var: disk_output.stdout
